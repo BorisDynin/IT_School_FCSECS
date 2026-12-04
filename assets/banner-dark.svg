@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-label="IT WORLD — Відкритий репозиторій ІТ-школи FCSECS">
+  <defs>
+    <linearGradient id="bg-dark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0D1611" />
+      <stop offset="55%" stop-color="#112218" />
+      <stop offset="100%" stop-color="#152E1F" />
+    </linearGradient>
+    <linearGradient id="accent-line" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F5B21B" />
+      <stop offset="100%" stop-color="#F5B21B" stop-opacity="0.15" />
+    </linearGradient>
+    <radialGradient id="glow" cx="18%" cy="50%" r="42%">
+      <stop offset="0%" stop-color="#1D7A34" stop-opacity="0.32" />
+      <stop offset="100%" stop-color="#1D7A34" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="grid-dark" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#FFFFFF" stroke-opacity="0.035" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <!-- Outer Card -->
+  <rect x="1" y="1" width="1198" height="298" rx="18" fill="url(#bg-dark)" stroke="#1D7A34" stroke-opacity="0.55" stroke-width="1.5" />
+  <rect x="2" y="2" width="1196" height="296" rx="17" fill="url(#grid-dark)" />
+  <rect x="2" y="2" width="1196" height="296" rx="17" fill="url(#glow)" />
+
+  <!-- Decorative subtle architectural arcs on right -->
+  <circle cx="1140" cy="40" r="190" fill="none" stroke="#1D7A34" stroke-opacity="0.22" stroke-width="1.2" />
+  <circle cx="1140" cy="40" r="245" fill="none" stroke="#F5B21B" stroke-opacity="0.10" stroke-width="1" />
+
+  <!-- Brand Emblem (faithful geometric vector of IT WORLD logo) -->
+  <g transform="translate(64, 42)">
+    <rect x="0" y="0" width="216" height="216" rx="26" fill="#1D7A34" />
+    <circle cx="108" cy="108" r="88" fill="none" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="1.5" />
+
+    <!-- Bold geometric "IT" -->
+    <rect x="64" y="54" width="26" height="62" rx="1.5" fill="#FFFFFF" />
+    <rect x="97" y="54" width="60" height="17" rx="1.5" fill="#FFFFFF" />
+    <rect x="114" y="68" width="26" height="48" rx="1.5" fill="#FFFFFF" />
+
+    <!-- "WORLD" -->
+    <text x="108" y="151" text-anchor="middle" fill="#FFFFFF" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="31" font-weight="800" letter-spacing="3.5">WORLD</text>
+
+    <!-- Golden underline -->
+    <rect x="54" y="164" width="108" height="5.5" rx="2.75" fill="#F5B21B" />
+
+    <!-- Golden badge with crimson 6-ray asterisk -->
+    <circle cx="176" cy="54" r="21" fill="#F5B21B" />
+    <g stroke="#D3373A" stroke-width="3.2" stroke-linecap="round" transform="translate(176, 54)">
+      <line x1="0" y1="-9.5" x2="0" y2="9.5" />
+      <line x1="-8.2" y1="-4.75" x2="8.2" y2="4.75" />
+      <line x1="-8.2" y1="4.75" x2="8.2" y2="-4.75" />
+    </g>
+  </g>
+
+  <!-- Right Editorial Content -->
+  <g transform="translate(324, 64)">
+    <text x="0" y="14" fill="#F5B21B" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="3">FCSECS  &#183;  МІЖНАРОДНИЙ УНІВЕРСИТЕТ</text>
+
+    <text x="0" y="64" fill="#FFFFFF" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="44" font-weight="800" letter-spacing="-0.5">IT School FCSECS</text>
+
+    <text x="0" y="102" fill="#BBD4C2" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="19" font-weight="400">Відкритий репозиторій проєктів та командних релізів ІТ-школи</text>
+
+    <rect x="0" y="124" width="460" height="2" rx="1" fill="url(#accent-line)" />
+
+    <!-- 6 Worlds Minimalist Code Strip -->
+    <g transform="translate(0, 146)" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12.5" font-weight="700">
+      <rect x="0" y="0" width="48" height="28" rx="6" fill="#1D7A34" fill-opacity="0.32" stroke="#1D7A34" stroke-width="1" />
+      <text x="24" y="18.5" text-anchor="middle" fill="#E6F4EA">F2</text>
+
+      <rect x="58" y="0" width="48" height="28" rx="6" fill="#FFFFFF" fill-opacity="0.05" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1" />
+      <text x="82" y="18.5" text-anchor="middle" fill="#BBD4C2">F3</text>
+
+      <rect x="116" y="0" width="48" height="28" rx="6" fill="#FFFFFF" fill-opacity="0.05" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1" />
+      <text x="140" y="18.5" text-anchor="middle" fill="#BBD4C2">F5</text>
+
+      <rect x="174" y="0" width="48" height="28" rx="6" fill="#FFFFFF" fill-opacity="0.05" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1" />
+      <text x="198" y="18.5" text-anchor="middle" fill="#BBD4C2">F7</text>
+
+      <rect x="232" y="0" width="48" height="28" rx="6" fill="#FFFFFF" fill-opacity="0.05" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1" />
+      <text x="256" y="18.5" text-anchor="middle" fill="#BBD4C2">G5</text>
+
+      <rect x="290" y="0" width="48" height="28" rx="6" fill="#FFFFFF" fill-opacity="0.05" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1" />
+      <text x="314" y="18.5" text-anchor="middle" fill="#BBD4C2">A4</text>
+
+      <text x="360" y="18.5" fill="#84A88F" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="500">6 Світів ІТ  &#183;  Open Student Portfolio</text>
+    </g>
+  </g>
+</svg>
