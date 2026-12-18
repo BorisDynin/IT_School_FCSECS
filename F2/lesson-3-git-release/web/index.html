@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- ЕТАП 1 (Тімлід): впиши назву команди у вкладку браузера -->
+    <title>Команда "404" — IT WORLD FCSECS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- ===== БЛОК 1: Хедер (шапка сайту) ===== -->
+    <!-- ЕТАП 1 (Тімлід): впиши реальну назву команди та короткий слоган стартапу -->
+    <header class="hero">
+        <div class="hero-content">
+          <img class="hero-icon" src="/uploads/it_school/workspaces/ws_50/20261215161706_1b151924_photo_2026-11-07_22-26-59.jpg">
+            <div class="badge">⚡ FCSECS • СВІТ РОЗРОБНИКІВ F2 | LOGIC · <strong>DESIGN</strong></div>
+            <h1>Команда «404»</h1>
+            <p class="subtitle"безкоштовні психологи</p>
+            <a href="#game-section" class="btn">Запустити прототип →</a>
+        </div>
+    </header>
+
+    <!-- ===== БЛОК 2: Про проєкт (вікно термінала) ===== -->
+    <!-- ЕТАП 2 (Архітектор / Dev):
+         1) Опиши 2–3 реченнями гру із Заняття 1: як працює бінарний пошук і чому вистачає 7 спроб.
+         2) Встав секретний ключ доступу, який ви здобули на Занятті 1. -->
+    <section id="game-section" class="container">
+        <h2>Про наш проєкт</h2>
+        <div class="card project-card">
+            <div class="terminal-bar" aria-hidden="true">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+                <span class="terminal-title">guess_number.py — прототип v1.0</span>
+            </div>
+            <div class="project-body">
+                <h3>🔐 Система безпеки «Вгадай число»</h3>
+                <p>Програма загадує число від 1 до 100, а ми щоразу перевіряємо число рівно посередині. Після підказки «більше» або «менше» половина варіантів одразу відпадає. Так 100 чисел діляться навпіл усього за 7 разів (2⁷ = 128), тому вгадати можна максимум за 7 спроб.</p> <div class="key-box">
+    <span class="key-prompt">&gt;_ LOG:</span>
+    <code>Спроба 1: 50(Більше) → Спроба 2: 75(Вгадано!)</code>
+</div>
+                <div class="key-box">
+                    <span class="key-prompt">&gt;_ ACCESS KEY:</span>
+                    <code>KEY-F2-748</code>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== БЛОК 3: Наша команда ===== -->
+    <!-- ЕТАП 3 (Верстальник / QA):
+         1) Скопіюй блок <div class="member-card"> ... </div> ще 2 рази для Учасника 2 і Учасника 3.
+         2) Перейди в style.css та виконай ЕТАП 4 (налаштуй адаптивну сітку .team-grid).
+         3) Перевір адаптивність кнопкою «375px Mobile» у правому прев'ю! -->
+    <section class="container">
+        <h2>Команда розробників</h2>
+        <div class="team-grid">
+            <!-- Картка 1 (зразок) -->
+            <div class="member-card">
+                <img class="avatar-img" src="https://i.redd.it/v3gqiuld1yjg1.jpeg">
+                <!-- Замість емодзі можна вставити фото за прямим URL (https://...):
+                     <img class="avatar-img" src="https://..." alt="Аватар учасника 1"> -->
+                <h3>Глiб Смiцкий</h3>
+                <span class="role">Архітектор / Dev</span>
+                <p>Відповідає за логіку Python, алгоритми та технічні фічі.</p>                 <div class="links">
+                    <a href="https://t.me/+9j8PAb0Pvc01MGUy" target="_blank" class="chip-link">Найкраща ITschool ↗</a>
+                </div>
+            </div>
+
+            <!-- Картка 2 -->
+            <div class="member-card">
+                <img class="avatar-img" src="https://store-images.s-microsoft.com/image/apps.91.13602362942223916.6968e11e-43c0-4f9f-8d28-ee5ede6f547e.21148a13-f87e-454b-8b90-e6e589f8dec3?q=90&w=480&h=270">
+              <h3>Даниил Микуленко</h3>
+                <span class="role">Верстальник/QA</span>
+                <p>відповідає за перевірку якості сайту</p>                 <div class="links">
+                    <a href="https://t.me/+9j8PAb0Pvc01MGUy" target="_blank" class="chip-link">Найкраща ITschool ↗</a>
+                </div>
+            </div>
+                            
+            <!-- Картка 3 -->
+            <div class="member-card">
+                <img class="avatar-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRCWctLtUGsWham8crggkf2gbVQdGE2J9Gtw_7gFb_10A&s=10">
+              <h3>Дар'я Ющенко</h3>
+                <span class="role">Тімлід/Scrum</span>
+                <p>керує командою, щоб всі працювали злагоджено</p>                 <div class="links">
+                    <a href="https://t.me/+9j8PAb0Pvc01MGUy" target="_blank" class="chip-link">Найкраща ITschool ↗</a>
+                </div>
+            </div>
+
+    <!-- ===== БЛОК 4: Підвал сайту ===== -->
+    <footer>
+                <p>Реліз v2.0 • Команда «404»</p>
+        <p>Створено в межах ІТ-школи FCSECS «IT WORLD» • 2026</p>
+    </footer>
+</body>
+</html>
