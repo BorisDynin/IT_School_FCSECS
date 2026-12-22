@@ -62,7 +62,30 @@
             border-radius: 20px;
             box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45), 0 0 30px rgba(16, 185, 129, 0.12);
         }
-
+        .difficulty-modes {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+        .mode-btn {
+            background: rgba(0, 0, 0, 0.35);
+            color: var(--muted);
+            border: 1px solid var(--border);
+            padding: 7px 14px;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .mode-btn:hover { border-color: var(--emerald); color: var(--text); }
+        .mode-btn.active {
+            background: rgba(16, 185, 129, 0.2);
+            border-color: var(--emerald);
+            color: #6ee7b7;
+            box-shadow: 0 0 14px rgba(16, 185, 129, 0.25);
+        }
         .stats {
             display: flex;
             justify-content: space-around;
@@ -120,6 +143,18 @@
         }
         #bug-btn:active { transform: scale(0.86); box-shadow: 0 0 42px rgba(16, 185, 129, 0.85); }
         #bug-btn:disabled { opacity: 0.35; cursor: not-allowed; box-shadow: none; }
+      #bug-btn {
+         overflow: hidden;
+         padding: 0;
+     }
+     #bug-btn .avatar-img {
+         width: 100%;
+         height: 100%;
+         object-fit: cover;
+         border-radius: 50%;
+         display: block;
+         pointer-events: none;
+     }
 
         #start-btn {
             background: linear-gradient(135deg, var(--emerald), #059669);
@@ -158,30 +193,17 @@
     </style>
 </head>
 <body>
-    <!--
-    ================================================================
-     СВІТ 1 · ЗАНЯТТЯ 4 · БОС-БИТВА («Знищувач багів»)
-     Баг-репорти від тестувальників (симптоми, а не готові відповіді!):
-
-     🐞 BUG-1  «Якщо під час гри ще раз натиснути "Старт місії",
-                таймер починає бігти вдвічі швидше, а після кінця гри
-                взагалі не зупиняється.»
-     🐞 BUG-2  «Коли час закінчується, таймер не зупиняється на 0
-                і показує від'ємні секунди: -1, -2, -3...»
-     🐞 BUG-3  «Клікаю по багу — а очки рахуються в мінус.»
-
-     Ваша задача: знайти в коді <script> причину кожного бага й виправити!
-     Потім оберіть 2–3 творчі фічі з меню квестів (+30 XP макс.).
-    ================================================================
-    -->
-
     <a class="back-link" href="index.html">← На сайт команди</a>
     <h1>👾 БОС-БИТВА: ЗНИЩУВАЧ БАГІВ</h1>
     <p class="lead">Знайди та виправ 3 критичні помилки в коді гри, додай власні фічі й задеплой реліз!</p>
 
     <div class="game-box">
         <div id="shield-badge" class="shield-badge unlocked">ЩИТ БОСА ЗЛАМАНО · Ключ верифіковано</div>
-
+        <div class = "difficulty-modes">
+          <button class ="mode-btn" data-sec="20">Легко (20с)</button>
+          <button class ="mode-btn active" data-sec="15">Нормально (15с)</button>
+          <button class ="mode-btn" data-sec="10">Хардкор (10с)</button>
+        </div>
         <div class="stats">
             <div>Очки: <span id="score">0</span></div>
             <div>Час: <span id="timer">15</span> с</div>
@@ -190,7 +212,9 @@
         <div class="timer-track"><div id="timer-bar"></div></div>
 
         <div class="arena" id="arena">
-            <button id="bug-btn" disabled>🐛</button>
+            <button id="bug-btn" disabled>
+              <img class="avatar-img" src="/uploads/it_school/workspaces/ws_68/20261222163214_66957140_______________________________-_____.png" alt="Фото учасника">
+            </button>
         </div>
 
         <button id="start-btn">Старт місії</button>
@@ -198,7 +222,6 @@
     </div>
 
     <script>
-        // Ключ щита Боса записується автоматично після проходження Фази 1 (Термінал дешифрування)
         const BOSS_SHIELD_KEY = 'KEY-F2-528';
 
         const shieldBadge = document.getElementById('shield-badge');
@@ -207,71 +230,154 @@
             shieldBadge.classList.add('unlocked');
         }
 
-        // ---------- Стан гри (змінні) ----------
-        let score = 0;            // поточні очки гравця
-        let timeLeft = 15;        // скільки секунд залишилось
-        let totalTime = 15;       // повна тривалість раунду (для прогрес-бару)
-        let gameInterval = null;  // ID таймера setInterval, щоб потім його зупинити
-        let isPlaying = false;    // чи йде зараз гра
+        let score = 0;
+        let timeLeft = 15;
+        let totalTime = 15;
+        let gameInterval = null;
+        let isPlaying = false;
 
-        // ---------- Елементи сторінки ----------
         const scoreEl = document.getElementById('score');
         const timerEl = document.getElementById('timer');
         const timerBar = document.getElementById('timer-bar');
         const bugBtn = document.getElementById('bug-btn');
         const startBtn = document.getElementById('start-btn');
         const statusMsg = document.getElementById('status-msg');
-             const arenaEl = document.getElementById('arena');
-     let audioCtx = null;
+        const arenaEl = document.getElementById('arena');
+        const modeButtons = document.querySelectorAll('.mode-btn');
+        modeButtons.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                if (!isPlaying) {
+                    totalTime = Number(btn.dataset.sec);
+                    timeLeft = totalTime;
+                    timerEl.textContent = timeLeft;
+                    timerBar.style.width = '100%';
 
-     function moveBug() {
-         const maxX = Math.max(0, arenaEl.clientWidth - bugBtn.offsetWidth);
-         const maxY = Math.max(0, arenaEl.clientHeight - bugBtn.offsetHeight);
-         bugBtn.style.position = 'absolute';
-         bugBtn.style.left = Math.floor(Math.random() * maxX) + 'px';
-         bugBtn.style.top = Math.floor(Math.random() * maxY) + 'px';
-     }
+                    modeButtons.forEach((b) => b.classList.remove('active'));
+                    btn.classList.add('active');
+                }
+            });
+        });
 
-        // ---------- Кнопка «Старт місії» ----------
-        const startBtn = document.getElementById('start-btn');
+        function moveBug() {
+            const maxX = Math.max(0, arenaEl.clientWidth - bugBtn.offsetWidth);
+            const maxY = Math.max(0, arenaEl.clientHeight - bugBtn.offsetHeight);
+            bugBtn.style.position = 'absolute';
+            bugBtn.style.left = Math.floor(Math.random() * maxX) + 'px';
+            bugBtn.style.top = Math.floor(Math.random() * maxY) + 'px';
+        }
+        const NORMAL_IMG = '/uploads/it_school/workspaces/ws_68/20261222163214_66957140_______________________________-_____.png';
+        const GOLD_IMG = '/uploads/it_school/workspaces/ws_68/20261222164018_5bef3d4e_________________________________________.png';
+        const bugImg = bugBtn.querySelector('img');
+
+        let isGoldBug = false;
+        function spawnNextBug() {
+            if (Math.random() < 0.2) {
+                isGoldBug = true;
+                if (bugImg) bugImg.src = GOLD_IMG;
+                bugBtn.style.borderColor = '#ffd700';
+                bugBtn.style.boxShadow = '0 0 36px rgba(255, 215, 0, 0.95)';
+            } else {
+                isGoldBug = false;
+                if (bugImg) bugImg.src = NORMAL_IMG;
+                bugBtn.style.borderColor = 'rgba(255, 255, 255, 0.4)';
+                bugBtn.style.boxShadow = '';
+            }
+            moveBug();
+        }
+
+        function getRank(pts) {
+            if (pts >= 25) return 'Senior Debugger';
+            if (pts >= 12) return 'Middle Debugger';
+            return 'Junior Debugger';
+        }
+
+        function getBestScore() {
+            try {
+                return Number(localStorage.getItem('fcsecs_bug_best') || 0);
+            } catch {
+                return 0;
+            }
+        }
+
+               let audioCtx = null;
+
+        function beep(freq = 440, volume = 0.05) {
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                if (!audioCtx) audioCtx = new AudioCtx();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'square';
+                osc.frequency.value = freq;
+                gain.gain.value = volume; // 0.05 = 5% громкости (можно ставить от 0.01 до 1)
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.07);
+            } catch (e) {}
+        }
+        function setBestScore(val) {
+            try {
+                localStorage.setItem('fcsecs_bug_best', String(val));
+            } catch {}
+        }
+
+        startBtn.addEventListener('click', () => {
+            if (isPlaying) return;
+            clearInterval(gameInterval);
+            beep(520);
+
             isPlaying = true;
             score = 0;
             timeLeft = totalTime;
-            scoreEl.textContent = score; moveBug();
+            scoreEl.textContent = score;
             timerEl.textContent = timeLeft;
             timerBar.style.width = '100%';
             statusMsg.textContent = 'Клікай по багу!';
             bugBtn.disabled = false;
+            isGoldBug = false;
+            if (bugImg) bugImg.src = NORMAL_IMG;
+            bugBtn.style.borderColor = 'rgba(255, 255, 255, 0.4)';
+            bugBtn.style.boxShadow = '';
+            moveBug();
 
-            // setInterval запускає функцію кожні 1000 мс (1 секунду)
-            clearInterval(gameInterval); gameInterval = setInterval(() => {
-                timeLeft--;
+            gameInterval = setInterval(() => {
+                timeLeft = Math.max(0, timeLeft - 1);
                 timerEl.textContent = timeLeft;
-                timerBar.style.width = Math.max(0, (timeLeft / totalTime) * 100) + '%';
+                timerBar.style.width = ((timeLeft / totalTime) * 100) + '%';
 
-                // Кінець гри
                 if (timeLeft <= 0) {
                     clearInterval(gameInterval);
+                    gameInterval = null;
                     isPlaying = false;
                     bugBtn.disabled = true;
-                    statusMsg.textContent = 'Час вийшов! Фінальний рахунок: ' + score;
+
+                    const best = Math.max(getBestScore(), score);
+                    setBestScore(best);
+                    statusMsg.textContent =
+                        `Час вийшов! Рахунок: ${score} · Рекорд: ${best} · Ранг: ${getRank(score)}`;
                 }
             }, 1000);
         });
 
-        // ---------- Клік по багу ----------
-        bugBtn.addEventListener('click', () => {
+          bugBtn.addEventListener('click', () => {
             if (!isPlaying) return;
-            score ++;
-            scoreEl.textContent = score;
-        });
 
-        // ---------- ТВОРЧІ ФІЧІ (МІНІ-КВЕСТИ, до +30 XP) ----------
-        // 🏃 (+15 XP) Баг тікає по арені (Math.random() + position: absolute усередині #arena)
-        // 🏆 (+10 XP) Рекорд у localStorage + ранг (Junior / Middle / Senior Debugger)
-        // 🎭 (+15 XP) Різні баги (🐛 👾 🤖 💎), де золотий бос-баг 💎 дає +3 очки!
-        // ⚡ (+10 XP) Рівні складності: Легко (20 с) / Норма (15 с) / Хардкор (10 с)
-        // 🔊 (+15 XP) Аркадні 8-бітні звуки через Web Audio API (без зовнішніх mp3!)
+            if (isGoldBug) {
+                score += 3;
+                beep(880);
+            } else {
+                score += 1;
+                beep(660);
+            }
+
+            scoreEl.textContent = score;
+            spawnNextBug();
+        });
     </script>
 </body>
 </html>
