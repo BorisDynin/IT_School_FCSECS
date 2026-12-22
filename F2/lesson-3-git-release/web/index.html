@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- ЕТАП 1 (Тімлід): впиши назву команди у вкладку браузера -->
+    <title>Команда "Колонізатори" — IT WORLD FCSECS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- ===== БЛОК 1: Хедер (шапка сайту) ===== -->
+    <!-- ЕТАП 1 (Тімлід): впиши реальну назву команди та короткий слоган стартапу -->
+    <header class="hero">
+        <div class="hero-content">
+            <div class="badge">🔥 FCSECS • НАЙКРАЩА КОМАНДА • ВЕРСІЯ 2.0</div>
+            <h1>Команда «Колонізатори»</h1>
+            <p class="subtitle">Колонія буде жити завжди</p>
+            <a href="#game-section" class="btn">Запустити прототип →</a>
+        </div>
+    </header>
+
+    <!-- ===== БЛОК 2: Про проєкт (вікно термінала) ===== -->
+    <!-- ЕТАП 2 (Архітектор / Dev):
+         1) Опиши 2–3 реченнями гру із Заняття 1: як працює бінарний пошук і чому вистачає 7 спроб.
+         2) Встав секретний ключ доступу, який ви здобули на Занятті 1. -->
+    <section id="game-section" class="container">
+        <h2>Про наш проєкт</h2>
+        <div class="card project-card">
+            <div class="terminal-bar" aria-hidden="true">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+                <span class="terminal-title">guess_number.py — прототип v1.0</span>
+            </div>
+            <div class="project-body">
+                <h3>🔐 Система безпеки «Вгадай число»</h3>
+                <p>Алгоритм завжди перевіряє число рівно посередині діапазону і за підказкою «більше» або «менше» відкидає зайву половину варіантів. Кожен крок зменшує кількість чисел удвічі (100 → 50 → 25 → 13 → 7 → 4 → 2 → 1), тому максимум за 7 спроб гарантовано залишається єдиний правильний код.</p>
+                <div class="key-box">
+                    <span class="key-prompt">&gt;_ ACCESS KEY:</span>
+                    <code>KEY-F2-528</code>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== БЛОК 3: Наша команда ===== -->
+    <!-- ЕТАП 3 (Верстальник / QA):
+         1) Скопіюй блок <div class="member-card"> ... </div> ще 2 рази для Учасника 2 і Учасника 3.
+         2) Перейди в style.css та виконай ЕТАП 4 (налаштуй адаптивну сітку .team-grid).
+         3) Перевір адаптивність кнопкою «375px Mobile» у правому прев'ю! -->
+    <section class="container">
+        <h2>Команда розробників</h2>
+        <div class="team-grid">
+            <!-- Картка 1 (зразок) -->
+        <div class="flip-box">
+            <div class="flip-inner">
+                <div class="member-card flip-front">
+                    <img class="avatar-img" src="/uploads/it_school/workspaces/ws_46/20261216171051_706f7d22_itworldavtr2.jpg" alt="Ярош Іван">
+                    <h3>Ярош Іван</h3>
+                    <span class="role">Тімлід / Scrum</span>
+                    <p>Відповідає за логіку Python, алгоритми та технічні фічі.</p>
+
+                    <div class="skill-row">
+                        <span class="skill-label">Python</span>
+                        <div class="bar-track">
+                            <div class="bar-fill" style="width: 80%;"></div>
+                        </div>
+                    </div>
+                    <div class="skill-row">
+                        <span class="skill-label">HTML</span>
+                        <div class="bar-track">
+                            <div class="bar-fill" style="width: 60%;"></div>
+                        </div>
+                    </div>
+                    <div class="skill-row">
+                        <span class="skill-label">CSS</span>
+                        <div class="bar-track">
+                            <div class="bar-fill" style="width: 60%;"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="member-card flip-back">
+                  <h3>Контакти</h3>
+                  <div class="member-links">
+                    <a href="https://t.me/vanoivanvanya" target="_blank" class="link-btn telegram">Telegram</a>
+                    <a href="https://github.com/" target="_blank" class="link-btn github">GitHub</a>
+                  </div>
+                </div>
+            </div>
+        </div>
+
+            <!-- Картка 2: встав сюди -->
+          <div class="flip-box">
+            <div class="flip-inner">
+                <div class="member-card flip-front">
+                    <img class="avatar-img" src="/uploads/it_school/workspaces/ws_46/20261216171104_793470a6_itworldavtr3.jpg" alt="Волчек Єгор">
+                    <h3>Волчек Єгор</h3>
+                    <span class="role">Архітектор / Dev</span>
+                    <p>Відповідає за логіку Python.</p>
+
+                    <div class="skill-row">
+                        <span class="skill-label">Python</span>
+                        <div class="bar-track">
+                            <div class="bar-fill" style="width: 90%;"></div>
+                        </div>
+                    </div>
+                    <div class="skill-row">
+                        <span class="skill-label">HTML</span>
+                        <div class="bar-track">
+                            <div class="bar-fill" style="width: 50%;"></div>
+                        </div>
+                    </div>
+                    <div class="skill-row">
+                        <span class="skill-label">CSS</span>
+                        <div class="bar-track">
+                            <div class="bar-fill" style="width: 50%;"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="member-card flip-back">
+                  <h3>Контакти</h3>
+                  <div class="member-links">
+                    <a href="https://t.me/egor_volchek" target="_blank" class="link-btn telegram">Telegram</a>
+                    <a href="https://github.com/volchekegor96-ai" target="_blank" class="link-btn github">GitHub</a>
+                  </div>
+                </div>
+            </div>
+        </div>
+            <!-- Картка 3: встав сюди -->
+        <div class="flip-box">
+            <div class="flip-inner">
+                <div class="member-card flip-front">
+                    <img class="avatar-img" src="/uploads/it_school/workspaces/ws_46/20261216171048_56050622_itworldavtr1.jpg" alt="Губа Валерій">
+                    <h3>Губа Валерій</h3>
+                    <span class="role">Верстальник / QA</span>
+                    <p>Відповідає за тестування.</p>
+
+                    <div class="skill-row">
+                        <span class="skill-label">Python</span>
+                        <div class="bar-track">
+                            <div class="bar-fill" style="width: 70%;"></div>
+                        </div>
+                    </div>
+                    <div class="skill-row">
+                        <span class="skill-label">HTML</span>
+                        <div class="bar-track">
+                            <div class="bar-fill" style="width: 65%;"></div>
+                        </div>
+                    </div>
+                    <div class="skill-row">
+                        <span class="skill-label">CSS</span>
+                        <div class="bar-track">
+                            <div class="bar-fill" style="width: 70%;"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="member-card flip-back">
+                    <h3>Контакти</h3>
+                    <div class="member-links">
+                        <a href="https://t.me/" target="_blank" class="link-btn telegram">Telegram</a>
+                        <a href="https://github.com/" target="_blank" class="link-btn github">GitHub</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== БЛОК 4: Підвал сайту ===== -->
+    <footer>
+        <p>Реліз v2.0 • Команда «Колонізатори» • IT WORLD 2026 • 2026</p>
+    </footer>
+</body>
+</html>
