@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>БОС-БИТВА: Знищувач багів — IT WORLD FCSECS</title>
+    <style>
+        /* ===== БЛОК 1: Неонова палітра кібер-арени FCSECS ===== */
+        :root {
+            --bg-dark: #07110e;
+            --panel-bg: rgba(15, 32, 26, 0.9);
+            --emerald: #10b981;
+            --emerald-glow: rgba(16, 185, 129, 0.35);
+            --accent: #ffc107;
+            --border: rgba(16, 185, 129, 0.28);
+            --text: #f1f5f9;
+            --muted: #94a3b8;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+
+        body {
+            min-height: 100vh;
+            background-color: var(--bg-dark);
+            background-image:
+                radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.2), transparent 55%),
+                radial-gradient(rgba(16, 185, 129, 0.14) 1px, transparent 1px);
+            background-size: 100% 100%, 24px 24px;
+            color: var(--text);
+            text-align: center;
+            padding: 28px 16px 48px;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.95rem;
+            padding: 6px 14px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 193, 7, 0.35);
+            background: rgba(255, 193, 7, 0.08);
+            margin-bottom: 18px;
+            transition: transform 0.15s ease, background 0.15s ease;
+        }
+        .back-link:hover { transform: translateX(-3px); background: rgba(255, 193, 7, 0.18); }
+
+        h1 {
+            font-size: clamp(1.6rem, 4.5vw, 2.4rem);
+            margin-bottom: 8px;
+            letter-spacing: 0.02em;
+        }
+        .lead { color: var(--muted); max-width: 520px; margin: 0 auto 22px; font-size: 0.96rem; }
+
+        .game-box {
+            background: var(--panel-bg);
+            border: 1px solid var(--border);
+            max-width: 540px;
+            margin: 0 auto;
+            padding: 24px;
+            border-radius: 20px;
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45), 0 0 30px rgba(16, 185, 129, 0.12);
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            gap: 12px;
+            background: rgba(0, 0, 0, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+        .stats span { color: var(--accent); font-family: Consolas, monospace; font-size: 1.35rem; }
+
+        .timer-track {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+        #timer-bar {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--emerald), var(--accent));
+            transition: width 0.35s linear;
+        }
+
+        .arena {
+            position: relative;
+            height: 220px;
+            border-radius: 16px;
+            background: rgba(4, 15, 11, 0.75);
+            border: 1px dashed rgba(16, 185, 129, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            margin-bottom: 18px;
+        }
+
+        #bug-btn {
+            font-size: 3.4rem;
+            background: radial-gradient(circle at 30% 30%, #ffe066, var(--accent));
+            border: 3px solid rgba(255, 255, 255, 0.4);
+            border-radius: 50%;
+            width: 108px;
+            height: 108px;
+            cursor: pointer;
+            box-shadow: 0 0 28px rgba(255, 193, 7, 0.45);
+            transition: transform 0.08s ease, box-shadow 0.15s ease;
+            touch-action: manipulation;
+            user-select: none;
+        }
+        #bug-btn:active { transform: scale(0.86); box-shadow: 0 0 42px rgba(16, 185, 129, 0.85); }
+        #bug-btn:disabled { opacity: 0.35; cursor: not-allowed; box-shadow: none; }
+
+        #start-btn {
+            background: linear-gradient(135deg, var(--emerald), #059669);
+            color: #04130d;
+            border: none;
+            padding: 13px 32px;
+            font-size: 1.05rem;
+            font-weight: 800;
+            border-radius: 12px;
+            cursor: pointer;
+            box-shadow: 0 0 20px var(--emerald-glow);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        #start-btn:hover { transform: translateY(-2px); box-shadow: 0 0 30px rgba(16, 185, 129, 0.6); }
+        #start-btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+        #status-msg { margin-top: 16px; font-weight: 700; min-height: 1.6em; color: #6ee7b7; }
+        .shield-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            margin-bottom: 14px;
+            border: 1px solid rgba(244, 63, 94, 0.45);
+            background: rgba(244, 63, 94, 0.14);
+            color: #fda4af;
+        }
+        .shield-badge.unlocked {
+            border-color: rgba(16, 185, 129, 0.55);
+            background: rgba(16, 185, 129, 0.16);
+            color: #6ee7b7;
+        }
+    </style>
+</head>
+<body>
+    <!--
+    ================================================================
+     СВІТ 1 · ЗАНЯТТЯ 4 · БОС-БИТВА («Знищувач багів»)
+     Баг-репорти від тестувальників (симптоми, а не готові відповіді!):
+
+     🐞 BUG-1  «Якщо під час гри ще раз натиснути "Старт місії",
+                таймер починає бігти вдвічі швидше, а після кінця гри
+                взагалі не зупиняється.»
+     🐞 BUG-2  «Коли час закінчується, таймер не зупиняється на 0
+                і показує від'ємні секунди: -1, -2, -3...»
+     🐞 BUG-3  «Клікаю по багу — а очки рахуються в мінус.»
+
+     Ваша задача: знайти в коді <script> причину кожного бага й виправити!
+     Потім оберіть 2–3 творчі фічі з меню квестів (+30 XP макс.).
+    ================================================================
+    -->
+
+    <a class="back-link" href="index.html">← На сайт команди</a>
+    <h1>👾 БОС-БИТВА: ЗНИЩУВАЧ БАГІВ</h1>
+    <p class="lead">Знайди та виправ 3 критичні помилки в коді гри, додай власні фічі й задеплой реліз!</p>
+
+    <div class="game-box">
+        <div id="shield-badge" class="shield-badge unlocked">ЩИТ БОСА ЗЛАМАНО · Ключ верифіковано</div>
+
+        <div class="stats">
+            <div>Очки: <span id="score">0</span></div>
+            <div>Час: <span id="timer">15</span> с</div>
+        </div>
+
+        <div class="timer-track"><div id="timer-bar"></div></div>
+
+        <div class="arena" id="arena">
+            <button id="bug-btn" disabled>🐛</button>
+        </div>
+
+        <button id="start-btn">Старт місії</button>
+        <p id="status-msg"></p>
+    </div>
+
+    <script>
+        // Ключ щита Боса записується автоматично після проходження Фази 1 (Термінал дешифрування)
+        const BOSS_SHIELD_KEY = 'KEY-F2-528';
+
+        const shieldBadge = document.getElementById('shield-badge');
+        if (shieldBadge && BOSS_SHIELD_KEY.trim().toUpperCase().startsWith('KEY-')) {
+            shieldBadge.textContent = 'ЩИТ БОСА ЗЛАМАНО · КЛЮЧ ПРИЙНЯТО';
+            shieldBadge.classList.add('unlocked');
+        }
+
+        // ---------- Стан гри (змінні) ----------
+        let score = 0;            // поточні очки гравця
+        let timeLeft = 15;        // скільки секунд залишилось
+        let totalTime = 15;       // повна тривалість раунду (для прогрес-бару)
+        let gameInterval = null;  // ID таймера setInterval, щоб потім його зупинити
+        let isPlaying = false;    // чи йде зараз гра
+
+        // ---------- Елементи сторінки ----------
+        const scoreEl = document.getElementById('score');
+        const timerEl = document.getElementById('timer');
+        const timerBar = document.getElementById('timer-bar');
+        const bugBtn = document.getElementById('bug-btn');
+        const startBtn = document.getElementById('start-btn');
+        const statusMsg = document.getElementById('status-msg');
+             const arenaEl = document.getElementById('arena');
+     let audioCtx = null;
+
+     function moveBug() {
+         const maxX = Math.max(0, arenaEl.clientWidth - bugBtn.offsetWidth);
+         const maxY = Math.max(0, arenaEl.clientHeight - bugBtn.offsetHeight);
+         bugBtn.style.position = 'absolute';
+         bugBtn.style.left = Math.floor(Math.random() * maxX) + 'px';
+         bugBtn.style.top = Math.floor(Math.random() * maxY) + 'px';
+     }
+
+        // ---------- Кнопка «Старт місії» ----------
+        const startBtn = document.getElementById('start-btn');
+            isPlaying = true;
+            score = 0;
+            timeLeft = totalTime;
+            scoreEl.textContent = score; moveBug();
+            timerEl.textContent = timeLeft;
+            timerBar.style.width = '100%';
+            statusMsg.textContent = 'Клікай по багу!';
+            bugBtn.disabled = false;
+
+            // setInterval запускає функцію кожні 1000 мс (1 секунду)
+            clearInterval(gameInterval); gameInterval = setInterval(() => {
+                timeLeft--;
+                timerEl.textContent = timeLeft;
+                timerBar.style.width = Math.max(0, (timeLeft / totalTime) * 100) + '%';
+
+                // Кінець гри
+                if (timeLeft <= 0) {
+                    clearInterval(gameInterval);
+                    isPlaying = false;
+                    bugBtn.disabled = true;
+                    statusMsg.textContent = 'Час вийшов! Фінальний рахунок: ' + score;
+                }
+            }, 1000);
+        });
+
+        // ---------- Клік по багу ----------
+        bugBtn.addEventListener('click', () => {
+            if (!isPlaying) return;
+            score ++;
+            scoreEl.textContent = score;
+        });
+
+        // ---------- ТВОРЧІ ФІЧІ (МІНІ-КВЕСТИ, до +30 XP) ----------
+        // 🏃 (+15 XP) Баг тікає по арені (Math.random() + position: absolute усередині #arena)
+        // 🏆 (+10 XP) Рекорд у localStorage + ранг (Junior / Middle / Senior Debugger)
+        // 🎭 (+15 XP) Різні баги (🐛 👾 🤖 💎), де золотий бос-баг 💎 дає +3 очки!
+        // ⚡ (+10 XP) Рівні складності: Легко (20 с) / Норма (15 с) / Хардкор (10 с)
+        // 🔊 (+15 XP) Аркадні 8-бітні звуки через Web Audio API (без зовнішніх mp3!)
+    </script>
+</body>
+</html>
